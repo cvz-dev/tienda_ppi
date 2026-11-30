@@ -21,6 +21,9 @@
                     <li class="nav-item"><a class="nav-link <?php if ($pagina == "inicio") echo "active"; ?>" href="index.php">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link <?php if ($pagina == "catalogo") echo "active"; ?>" href="catalogo.php">Catálogo</a></li>
                     <li class="nav-item"><a class="nav-link <?php if ($pagina == "contacto") echo "active"; ?>" href="contacto.php">Contacto</a></li>
+                    <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] == "admin") { ?>
+                        <li class="nav-item"><a class="nav-link <?php if ($pagina == "admin") echo "active"; ?>" href="admin.php">Administrador</a></li>
+                    <?php } ?>
                 </ul>
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link" href="#">Carrito</a></li>

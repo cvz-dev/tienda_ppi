@@ -196,7 +196,28 @@ main {
     font-weight: 600;
 }
 
-/* Preguntas frecuentes (acordeón de Bootstrap con la paleta) */
+/* Panel de administrador */
+.tabla-inventario {
+    --bs-table-bg: transparent;
+    min-width: 800px;
+}
+
+.inventario-foto {
+    width: 64px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+.formulario-foto {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Preguntas frecuentes */
 .accordion {
     --bs-accordion-bg: var(--hueso);
     --bs-accordion-border-color: var(--borde);
