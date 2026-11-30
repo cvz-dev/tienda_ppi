@@ -1,3 +1,17 @@
+<?php
+    $total_carrito = 0;
+
+    if (isset($_SESSION['id_usuario'])) {
+        include "includes/conexion.php";
+
+        $stmt_carrito = mysqli_prepare($con, "SELECT COALESCE(SUM(cantidad), 0) AS total FROM carrito WHERE id_usuario = ?;");
+        mysqli_stmt_bind_param($stmt_carrito, "i", $_SESSION['id_usuario']);
+        mysqli_stmt_execute($stmt_carrito);
+        $total_carrito = mysqli_fetch_array(mysqli_stmt_get_result($stmt_carrito))['total'];
+        mysqli_stmt_close($stmt_carrito);
+        mysqli_close($con);
+    }
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -26,7 +40,14 @@
                     <?php } ?>
                 </ul>
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="#">Carrito</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php if ($pagina == "carrito") echo "active"; ?>" href="carrito.php">
+                            Carrito
+                            <?php if ($total_carrito > 0) { ?>
+                                <span class="badge contador-carrito ms-1"><?php echo $total_carrito; ?></span>
+                            <?php } ?>
+                        </a>
+                    </li>
                     <?php if (isset($_SESSION['id_usuario'])) { ?>
                         <li class="nav-item">
                             <a class="nav-link icono-cuenta <?php if ($pagina == "cuenta") echo "active"; ?>" href="cuenta.php" title="Mi cuenta" aria-label="Mi cuenta">

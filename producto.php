@@ -8,9 +8,15 @@
 
         include "includes/conexion.php";
 
-        $sql = "SELECT nombre, descripcion, foto, precio, cantidad_almacen, fabricante, origen FROM productos WHERE id_producto = ?;";
+        $id_usuario = $_SESSION['id_usuario'] ?? 0;
+
+        $sql = "SELECT p.nombre, p.descripcion, p.foto, p.precio, p.cantidad_almacen, p.fabricante, p.origen,
+                       COALESCE(c.cantidad, 0) AS en_carrito
+                FROM productos p
+                LEFT JOIN carrito c ON c.id_producto = p.id_producto AND c.id_usuario = ?
+                WHERE p.id_producto = ?;";
         $stmt = mysqli_prepare($con, $sql);
-        mysqli_stmt_bind_param($stmt, "i", $id);
+        mysqli_stmt_bind_param($stmt, "ii", $id_usuario, $id);
         mysqli_stmt_execute($stmt);
         $resultado = mysqli_stmt_get_result($stmt);
         $producto = mysqli_fetch_array($resultado);
@@ -67,8 +73,41 @@
                         </tr>
                     </table>
 
-                    <!-- El carrito se activa en una fase posterior -->
-                    <button type="button" class="btn btn-musgo btn-lg w-100" disabled>Agregar al carrito</button>
+                    <?php
+                        $aviso = $_GET['carrito'] ?? "";
+                        $por_agregar = $producto['cantidad_almacen'] - $producto['en_carrito'];
+                    ?>
+
+                    <?php if ($aviso == "agregado") { ?>
+                        <div class="alert alert-success">El producto se agregó a tu carrito. <a class="alert-link" href="carrito.php">Ver carrito</a></div>
+                    <?php } elseif ($aviso == "existencias") { ?>
+                        <div class="alert alert-danger">No hay suficientes piezas en almacén para esa cantidad.</div>
+                    <?php } elseif ($aviso == "cantidad") { ?>
+                        <div class="alert alert-danger">La cantidad debe ser un número entero mayor a 0.</div>
+                    <?php } ?>
+
+                    <?php if ($producto['en_carrito'] > 0) { ?>
+                        <p>Ya tienes <strong><?php echo $producto['en_carrito']; ?></strong> en tu carrito.</p>
+                    <?php } ?>
+
+                    <?php if ($producto['cantidad_almacen'] == 0) { ?>
+                        <button type="button" class="btn btn-musgo btn-lg w-100" disabled>Agotado</button>
+                    <?php } elseif (!isset($_SESSION['id_usuario'])) { ?>
+                        <a class="btn btn-musgo btn-lg w-100" href="login.php">Inicia sesión para comprar</a>
+                    <?php } elseif ($por_agregar <= 0) { ?>
+                        <button type="button" class="btn btn-musgo btn-lg w-100" disabled>No quedan más piezas por agregar</button>
+                    <?php } else { ?>
+                        <form class="row g-2 align-items-end" action="agregar_carrito.php" method="post">
+                            <input type="hidden" name="id_producto" value="<?php echo $id; ?>">
+                            <div class="col-4 col-sm-3">
+                                <label class="form-label" for="cantidad">Cantidad</label>
+                                <input class="form-control form-control-lg" type="number" id="cantidad" name="cantidad" value="1" min="1" max="<?php echo $por_agregar; ?>" step="1" required>
+                            </div>
+                            <div class="col-8 col-sm-9">
+                                <button type="submit" class="btn btn-musgo btn-lg w-100">Agregar al carrito</button>
+                            </div>
+                        </form>
+                    <?php } ?>
                 </div>
             </div>
         <?php } else { ?>

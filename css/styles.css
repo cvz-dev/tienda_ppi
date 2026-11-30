@@ -254,3 +254,18 @@ main {
 .navbar-rebuild .icono-cuenta.active {
     color: var(--hueso);
 }
+
+/* Página del carrito */
+.carrito-foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+/* Contador del carrito en el menú */
+.contador-carrito {
+    background-color: var(--laton);
+    color: var(--carbon);
+}
