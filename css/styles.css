@@ -264,6 +264,11 @@ main {
     border-radius: 6px;
 }
 
+/* Resumen de la compra realizada */
+.detalle-compra {
+    --bs-table-bg: transparent;
+}
+
 /* Contador del carrito en el menú */
 .contador-carrito {
     background-color: var(--laton);

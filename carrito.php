@@ -103,6 +103,10 @@
             <div class="alert alert-danger">No hay suficientes piezas en almacén para esa cantidad.</div>
         <?php } elseif ($aviso == "cantidad") { ?>
             <div class="alert alert-danger">La cantidad debe ser un número entero mayor a 0.</div>
+        <?php } elseif ($aviso == "sin_existencias") { ?>
+            <div class="alert alert-danger">No se hizo la compra porque algún producto ya no tiene suficientes existencias.</div>
+        <?php } elseif ($aviso == "error_compra") { ?>
+            <div class="alert alert-danger">No se pudo finalizar la compra. Intenta de nuevo.</div>
         <?php } ?>
 
         <?php if (count($renglones) == 0) { ?>
@@ -169,7 +173,9 @@
                             <p class="text-danger">Revisa los productos sin existencias suficientes.</p>
                         <?php } ?>
 
-                        <button type="button" class="btn btn-musgo btn-lg w-100" disabled>Finalizar compra</button>
+                        <form action="finalizar_compra.php" method="post">
+                            <button type="submit" class="btn btn-musgo btn-lg w-100" <?php if ($sin_existencias) echo "disabled"; ?>>Finalizar compra</button>
+                        </form>
                         <a class="enlace-simple d-block text-center mt-3" href="catalogo.php">Seguir comprando</a>
                     </div>
                 </div>
