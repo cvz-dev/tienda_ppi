@@ -1,5 +1,5 @@
 <?php
-    session_start();
+    include "includes/sesion.php";
 
     if (isset($_SESSION['id_usuario'])) {
         header("Location: index.php");

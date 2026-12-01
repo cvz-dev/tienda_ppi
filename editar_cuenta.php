@@ -1,5 +1,5 @@
 <?php
-    session_start();
+    include "includes/sesion.php";
 
     // Página privada: sin sesión se manda a iniciar sesión
     if (!isset($_SESSION['id_usuario'])) {

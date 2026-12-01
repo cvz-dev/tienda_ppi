@@ -1,5 +1,5 @@
 <?php
-    session_start();
+    include "includes/sesion.php";
 
     include "includes/solo_admin.php";
 
