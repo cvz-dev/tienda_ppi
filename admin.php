@@ -35,7 +35,10 @@
                 <p class="etiqueta mb-1">Panel de administrador</p>
                 <h1 class="mb-0">Inventario</h1>
             </div>
-            <a class="btn btn-musgo" href="agregar_producto.php">Agregar producto</a>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-musgo" href="agregar_producto.php">Agregar producto</a>
+                <a class="btn btn-outline-carbon" href="historial_compras.php">Historial de compras</a>
+            </div>
         </div>
 
         <?php if (isset($_GET['agregado'])) { ?>

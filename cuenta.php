@@ -21,6 +21,28 @@
     $resultado = mysqli_stmt_get_result($stmt);
     $usuario = mysqli_fetch_array($resultado);
     mysqli_stmt_close($stmt);
+
+    $sql = "SELECT h.fecha_compra, h.cantidad, h.precio_unitario, p.nombre
+            FROM historial_compras h
+            INNER JOIN productos p ON p.id_producto = h.id_producto
+            WHERE h.id_usuario = ?
+            ORDER BY h.fecha_compra DESC, h.id_compra;";
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $_SESSION['id_usuario']);
+    mysqli_stmt_execute($stmt);
+    $resultado = mysqli_stmt_get_result($stmt);
+
+    $compras = array();
+    while ($row = mysqli_fetch_array($resultado)) {
+        $clave = $row['fecha_compra'];
+        if (!isset($compras[$clave])) {
+            $compras[$clave] = array("fecha" => $row['fecha_compra'], "renglones" => array(), "total" => 0);
+        }
+        $compras[$clave]['renglones'][] = $row;
+        $compras[$clave]['total'] += $row['precio_unitario'] * $row['cantidad'];
+    }
+
+    mysqli_stmt_close($stmt);
     mysqli_close($con);
 
     // Si la cuenta ya no existe se cierra la sesión
@@ -125,6 +147,24 @@
                 </div>
             </div>
         </div>
+
+        <section class="mt-5" id="compras">
+            <h2 class="h4 mb-3">Mis compras</h2>
+
+            <?php if (count($compras) == 0) { ?>
+                <div class="tarjeta p-4">
+                    <p class="mb-0">Aún no tienes compras. <a class="enlace-simple" href="catalogo.php">Ver catálogo</a></p>
+                </div>
+            <?php } else { ?>
+                <?php foreach ($compras as $compra) { ?>
+                    <div class="tarjeta p-3 mb-3">
+                        <p class="producto-fabricante mb-2"><?php echo date("d/m/Y H:i", strtotime($compra['fecha'])); ?></p>
+
+                        <?php include "includes/tabla_compra.php"; ?>
+                    </div>
+                <?php } ?>
+            <?php } ?>
+        </section>
     </main>
 
 <?php include "includes/footer.php"; ?>

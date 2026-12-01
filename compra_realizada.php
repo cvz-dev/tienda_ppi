@@ -104,6 +104,7 @@
                 </div>
 
                 <a class="btn btn-musgo" href="catalogo.php">Seguir comprando</a>
+                <a class="btn btn-outline-carbon ms-2" href="cuenta.php#compras">Ver mis compras</a>
             </div>
         </div>
     </main>
