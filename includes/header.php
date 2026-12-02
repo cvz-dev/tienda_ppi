@@ -26,7 +26,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark navbar-rebuild">
         <div class="container">
-            <a class="navbar-brand" href="index.php">rebuild<span>.</span></a>
+            <a class="navbar-brand" href="index.php"><?php include "includes/logo.php"; ?></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
                 <span class="navbar-toggler-icon"></span>
             </button>

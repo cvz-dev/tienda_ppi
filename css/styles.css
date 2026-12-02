@@ -41,14 +41,14 @@ main {
 
 .navbar-rebuild .navbar-brand {
     color: var(--hueso);
-    font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: -0.5px;
 }
 
-.navbar-rebuild .navbar-brand span {
-    color: var(--laton);
+.navbar-rebuild .navbar-brand .logo {
+    display: block;
+    height: 1.75rem;
+    width: auto;
 }
+
 
 .navbar-rebuild .nav-link {
     color: #CFC8BB;
@@ -82,15 +82,229 @@ main {
     color: var(--hueso);
 }
 
-/* Portada */
-.hero {
-    padding: 5rem 0;
+/* Portada: 1. intro con logo y slogan */
+.intro {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 70px);
+    min-height: calc(100svh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
 }
 
-.hero h1 {
-    font-size: clamp(2.2rem, 5vw, 3.8rem);
+/* Resplandor cálido detrás del logo, como una luz de estudio */
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 45% 40% at 50% 48%, rgba(250, 247, 242, 0.95), transparent 70%),
+        radial-gradient(ellipse 70% 60% at 50% 55%, rgba(176, 141, 87, 0.12), transparent 75%);
+}
+
+/* El contenido va encima de la retícula y de las piezas */
+.intro-contenido {
+    position: relative;
+    z-index: 1;
+}
+
+/* Módulos decorativos alrededor del logo */
+.intro-piezas {
+    position: absolute;
+    inset: 0;
+}
+
+/* La capa recibe el parallax (js/inicio.js) y la pieza de adentro flota (CSS);
+   van separadas porque las dos usan transform */
+.pieza-capa {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+}
+
+.pieza-flotante {
+    width: var(--t);
+    transform: rotate(var(--r));
+    animation: flotar-pieza 6s ease-in-out infinite;
+    animation-delay: var(--d);
+}
+
+.pieza-flotante img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Tres planos de profundidad */
+.pieza-flotante.cerca img {
+    filter: blur(3px);
+}
+
+.pieza-flotante.lejos {
+    opacity: 0.55;
+}
+
+.pieza-flotante.lejos img {
+    filter: blur(1px);
+}
+
+/* En pantallas angostas las piezas son más chicas para no tapar el logo,
+   y algunas usan otra posición (--xm) para no salirse por la orilla */
+@media (max-width: 767px) {
+    .pieza-capa {
+        left: var(--xm, var(--x));
+    }
+
+    .pieza-flotante {
+        width: calc(var(--t) * 0.6);
+    }
+}
+
+@keyframes flotar-pieza {
+    0%, 100% { transform: translateY(0) rotate(var(--r)); }
+    50% { transform: translateY(-12px) rotate(calc(var(--r) + 4deg)); }
+}
+
+/* En la intro, la pieza de latón entra a su lugar al cargar (sin rebote) */
+.intro-marca .pieza {
+    animation: encajar 0.9s ease-out 0.9s both;
+}
+
+@keyframes encajar {
+    from { opacity: 0; transform: translate(60px, -60px); }
+    to { opacity: 1; transform: translate(0, 0); }
+}
+
+.intro-marca {
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    animation: aparecer 0.8s ease-out 0.5s both;
+}
+
+.intro-marca .logo {
+    width: min(86vw, 34rem);
+    height: auto;
+    overflow: visible;
+}
+
+.intro-slogan {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 500;
+    margin-bottom: 0;
+    animation: aparecer 0.8s ease-out 0.8s both;
+}
+
+/* Flecha que invita a bajar */
+.intro-bajar {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    margin-left: -14px;
+    color: var(--laton);
+    animation: rebotar 2s ease-in-out 1.5s infinite;
+}
+
+.intro-bajar:hover {
+    color: var(--musgo);
+}
+
+@keyframes rebotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Portada: 2. imagen principal */
+.vitrina {
+    padding: 6rem 0;
+    /* Mismo tono que el fondo de la foto, con transición suave hacia el arena de la página */
+    background: linear-gradient(to bottom, var(--arena), #ECE3DA 4rem, #ECE3DA calc(100% - 4rem), var(--arena));
+}
+
+.vitrina-imagen img {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    /* Bordes apenas difuminados para esconder la orilla de la foto */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+        linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+        linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
+}
+
+.vitrina-titulo {
+    font-size: clamp(1.9rem, 4.5vw, 3.2rem);
     font-weight: 700;
     line-height: 1.1;
+}
+
+.vitrina-texto {
+    max-width: 40rem;
+}
+
+/* Portada: 3. tarjetas de categoría */
+.categoria-foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: #EEE6DD;
+    border-bottom: 1px solid var(--borde);
+}
+
+.categoria h3 a {
+    color: var(--carbon);
+    text-decoration: none;
+}
+
+/* Elementos que aparecen al llegar a ellos con el scroll (js/inicio.js agrega .visible) */
+/* Solo se ocultan si el script agregó la clase "animar" a <html> */
+.animar .revelar {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animar .revelar.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.animar .revelar.retraso-1 {
+    transition-delay: 0.15s;
+}
+
+.animar .revelar.retraso-2 {
+    transition-delay: 0.3s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Si el usuario pidió menos movimiento en su sistema, no se anima nada */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .intro-marca .pieza,
+    .pieza-flotante,
+    .intro-marca,
+    .intro-slogan,
+    .intro-bajar {
+        animation: none;
+    }
 }
 
 .etiqueta {
