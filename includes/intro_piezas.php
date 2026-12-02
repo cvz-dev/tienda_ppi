@@ -30,15 +30,16 @@
 <div class="intro-piezas" aria-hidden="true">
     <?php
         foreach ($piezas as $pieza) {
-            $clase_capa = "pieza-capa";
+            $clase_capa = "pieza-capa capa-" . $pieza[1];
             if ($pieza[8]) {
                 $clase_capa .= " d-none d-md-block";
             }
 
             // Posición: si la pieza trae una x para celular se agrega como --xm
             $posicion = "--x: " . $pieza[2] . "; --y: " . $pieza[3] . ";";
+            $posicion .= " --dx: " . (50 - floatval($pieza[2])) . "vw; --dy: " . (50 - floatval($pieza[3])) . "vh;";
             if (isset($pieza[9])) {
-                $posicion .= " --xm: " . $pieza[9] . ";";
+                $posicion .= " --xm: " . $pieza[9] . "; --dxm: " . (50 - floatval($pieza[9])) . "vw;";
             }
 
             echo "<div class='" . $clase_capa . "' data-parallax='" . $pieza[6] . "' style='" . $posicion . "'>";
