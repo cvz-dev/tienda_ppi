@@ -41,11 +41,16 @@
                 </ul>
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link <?php if ($pagina == "carrito") echo "active"; ?>" href="carrito.php">
-                            Carrito
-                            <?php if ($total_carrito > 0) { ?>
-                                <span class="badge contador-carrito ms-1"><?php echo $total_carrito; ?></span>
-                            <?php } ?>
+                        <a class="nav-link icono-cuenta <?php if ($pagina == "carrito") echo "active"; ?>" href="carrito.php" title="Carrito" aria-label="Carrito, <?php echo $total_carrito; ?> productos">
+                            <span class="position-relative d-flex">
+                                <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                                </svg>
+                                <?php if ($total_carrito > 0) { ?>
+                                    <span class="badge rounded-pill contador-carrito position-absolute top-0 start-100 translate-middle"><?php echo $total_carrito; ?></span>
+                                <?php } ?>
+                            </span>
+                            <span class="d-lg-none ms-3">Carrito</span>
                         </a>
                     </li>
                     <?php if (isset($_SESSION['id_usuario'])) { ?>

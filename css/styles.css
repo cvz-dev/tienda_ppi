@@ -344,6 +344,15 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Intro ya vista (index.php): todo aparece directamente en su lugar */
+.sin-intro .intro-marca .pieza,
+.sin-intro .intro-marca .logo-completo,
+.sin-intro .intro-marca .logo-texto,
+.sin-intro .pieza-capa,
+.sin-intro .intro-slogan {
+    animation: none;
+}
+
 /* Si el usuario pidió menos movimiento en su sistema, no se anima nada */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -512,7 +521,7 @@ html {
     box-shadow: 0 0 0 0.2rem rgba(176, 141, 87, 0.25);
 }
 
-/* Icono de perfil del usuario con sesión */
+/* Iconos del menú: carrito y perfil */
 .navbar-rebuild .icono-cuenta {
     display: flex;
     align-items: center;
@@ -540,6 +549,7 @@ html {
 
 /* Contador del carrito en el menú */
 .contador-carrito {
-    background-color: var(--laton);
+    background-color: var(--hueso);
     color: var(--carbon);
+    font-size: 0.65rem;
 }

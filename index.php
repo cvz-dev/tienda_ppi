@@ -7,6 +7,16 @@
 ?>
 
     <main>
+        <!-- La animación de entrada solo corre en la primera visita o al recargar.
+             Va antes de la intro para que se decida antes de dibujarla -->
+        <script>
+            const tipoCarga = performance.getEntriesByType("navigation")[0].type;
+            if (sessionStorage.getItem("introVista") && tipoCarga !== "reload") {
+                document.documentElement.classList.add("sin-intro");
+            }
+            sessionStorage.setItem("introVista", "si");
+        </script>
+
         <!-- 1. Intro: logo, nombre y slogan a pantalla completa -->
         <section class="intro">
             <!-- Componentes y módulos que flotan alrededor del logo -->
