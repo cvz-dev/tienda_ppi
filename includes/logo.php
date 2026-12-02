@@ -1,19 +1,24 @@
 <!-- Logo de Rebuild. dibujado en SVG. La "R" está armada con piezas atornilladas;
      los tornillos son huecos (fill-rule evenodd), así se ve el fondo a través de ellos.
-     Las letras oscuras usan currentColor para tomar el color del texto donde se ponga. -->
+     Las letras oscuras usan currentColor para tomar el color del texto donde se ponga.
+     Las clases las usa la animación de la portada (css/styles.css). -->
 <svg class="logo" viewBox="280 191 1480 296" role="img" aria-label="Rebuild.">
+    <g class="logo-completo">
     <!-- R: tronco verde musgo -->
-    <path fill="#4F5D3A" fill-rule="evenodd"
+    <path class="pieza pieza-2" fill="#4F5D3A" fill-rule="evenodd"
           d="M280 233 C280 223 288 216 298 216 C305 216 310 218 315 223 L370 275 Q375 280 375 287 V382 Q375 388 370 393 L297 465 Q292 469 287 468 Q280 467 280 459 Z
-             M303 263 a12.5 12.5 0 1 0 25 0 a12.5 12.5 0 1 0 -25 0 Z
-             M375 411 V472 Q375 485 361 485 H303 Q295 484 300 478 L369 410 Q375 405 375 411 Z"/>
+             M303 263 a12.5 12.5 0 1 0 25 0 a12.5 12.5 0 1 0 -25 0 Z"/>
+    <!-- R: esquina inferior izquierda -->
+    <path class="pieza pieza-1" fill="#4F5D3A"
+          d="M375 411 V472 Q375 485 361 485 H303 Q295 484 300 478 L369 410 Q375 405 375 411 Z"/>
     <!-- R: parte superior -->
-    <path fill="currentColor"
+    <path class="pieza pieza-3" fill="currentColor"
           d="M316 194 H515 C575 198 617 243 617 297 C617 336 594 368 561 386 Q554 389 546 385 H395 Q390 385 390 380 V357 Q391 343 406 342 H489 C510 342 526 325 526 304 C526 282 510 265 489 265 H388 Q382 265 377 260 L314 201 Q309 194 316 194 Z"/>
     <!-- R: pierna de latón (la pieza que se cambia) -->
-    <path class="pieza" fill="#B08D57" fill-rule="evenodd"
+    <path class="pieza pieza-4" fill="#B08D57" fill-rule="evenodd"
           d="M397 397 H537 Q545 397 551 403 L605 463 Q611 470 608 478 Q605 485 597 485 H481 Q472 485 466 479 L393 409 Q388 404 391 400 Q393 397 397 397 Z
              M536 452 a12.5 12.5 0 1 0 25 0 a12.5 12.5 0 1 0 -25 0 Z"/>
+    <g class="logo-texto">
     <!-- ebuild -->
     <path fill="currentColor" fill-rule="evenodd"
           d="M622 370 C622 310 666 265 724 265 C782 265 823 310 823 370 V378 Q823 383 818 383 H674 C678 411 700 431 729 431 C748 431 764 423 775 409 Q777 406 781 409 L812 431 Q815 433 813 436 C794 461 764 475 727 475 C666 475 622 430 622 370 Z
@@ -28,4 +33,6 @@
              M1487 370 a58.5 59 0 1 0 117 0 a58.5 59 0 1 0 -117 0 Z"/>
     <!-- punto -->
     <circle fill="#B08D57" cx="1718" cy="436" r="40"/>
+    </g>
+    </g>
 </svg>

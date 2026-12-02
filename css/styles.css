@@ -167,20 +167,11 @@ main {
     50% { transform: translateY(-12px) rotate(calc(var(--r) + 4deg)); }
 }
 
-/* En la intro, la pieza de latón entra a su lugar al cargar (sin rebote) */
-.intro-marca .pieza {
-    animation: encajar 0.9s ease-out 0.9s both;
-}
-
-@keyframes encajar {
-    from { opacity: 0; transform: translate(60px, -60px); }
-    to { opacity: 1; transform: translate(0, 0); }
-}
-
+/* Animación de la portada: la "R" se arma pieza por pieza en el centro, luego
+   se recorre a su lugar mientras aparece el resto del nombre */
 .intro-marca {
     line-height: 1;
     margin-bottom: 1.5rem;
-    animation: aparecer 0.8s ease-out 0.5s both;
 }
 
 .intro-marca .logo {
@@ -189,12 +180,47 @@ main {
     overflow: visible;
 }
 
+/* 574.5 es lo que hay entre el centro de la "R" y el centro del logo,
+   medido en las unidades del viewBox (includes/logo.php) */
+.intro-marca .logo-completo {
+    animation: recorrer 1s ease-in-out 2.2s both;
+}
+
+.intro-marca .logo-texto {
+    animation: mostrar 0.8s ease-in 2.4s both;
+}
+
+/* Cada pieza llega desde su lado (--dx, --dy) y espera su turno */
+.intro-marca .pieza {
+    animation: encajar 0.5s ease-out both;
+}
+
+.intro-marca .pieza-1 { --dx: -90px; --dy: 90px;  animation-delay: 0.2s; }
+.intro-marca .pieza-2 { --dx: -120px; --dy: 0px;  animation-delay: 0.6s; }
+.intro-marca .pieza-3 { --dx: 0px;   --dy: -120px; animation-delay: 1s; }
+.intro-marca .pieza-4 { --dx: 100px; --dy: 80px;  animation-delay: 1.4s; }
+
+@keyframes encajar {
+    from { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+    to { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes recorrer {
+    from { transform: translateX(574.5px); }
+    to { transform: translateX(0); }
+}
+
+@keyframes mostrar {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 .intro-slogan {
     font-family: "Space Grotesk", sans-serif;
     font-size: clamp(1.1rem, 3vw, 1.6rem);
     font-weight: 500;
     margin-bottom: 0;
-    animation: aparecer 0.8s ease-out 0.8s both;
+    animation: aparecer 0.8s ease-out 3s both;
 }
 
 /* Flecha que invita a bajar */
@@ -299,6 +325,8 @@ html {
     }
 
     .intro-marca .pieza,
+    .intro-marca .logo-completo,
+    .intro-marca .logo-texto,
     .pieza-flotante,
     .intro-marca,
     .intro-slogan,
