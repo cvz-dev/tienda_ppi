@@ -40,7 +40,7 @@
         <a class="enlace-simple d-inline-block mb-4" href="catalogo.php">&larr; Volver al catálogo</a>
 
         <?php if ($producto) { ?>
-            <div class="row g-5">
+            <div class="row gx-4 gx-md-5 gy-4 gy-md-5">
                 <div class="col-md-6">
                     <img src="<?php echo htmlspecialchars($producto['foto']); ?>" class="detalle-foto tarjeta" alt="<?php echo htmlspecialchars($producto['nombre']); ?>">
                 </div>
