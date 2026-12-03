@@ -37,7 +37,7 @@
         <section class="vitrina text-center" id="equipos">
             <div class="container">
                 <div class="vitrina-imagen" data-parallax="-0.08">
-                    <img src="img/hero.webp" alt="Laptop y teléfono rebuild. con sus módulos separados">
+                    <img src="img/hero.webp" alt="Laptop rebuild. junto a su interior abierto, sus módulos de puertos y un desarmador">
                 </div>
                 <div class="revelar">
                     <p class="etiqueta mb-1">Hardware modular</p>
@@ -50,6 +50,24 @@
                     <?php if (!isset($_SESSION['id_usuario'])) { ?>
                         <a class="btn btn-outline-carbon btn-lg mt-2 ms-2" href="registro.php">Crear cuenta</a>
                     <?php } ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teléfono y sus módulos -->
+        <section class="vitrina text-center">
+            <div class="container">
+                <div class="vitrina-imagen" data-parallax="-0.08">
+                    <img src="img/hero_telefono.webp" alt="Teléfono rebuild. de frente, por detrás y abierto, junto a sus módulos y su tapa">
+                </div>
+                <div class="revelar">
+                    <p class="etiqueta mb-1">Teléfonos modulares</p>
+                    <h2 class="vitrina-titulo">Tu teléfono, módulo por módulo.</h2>
+                    <p class="lead vitrina-texto mx-auto mt-3">
+                        Cámara, altavoz, puerto de carga y charola SIM salen por separado.
+                        Cambias el que falla o el que quieres mejorar.
+                    </p>
+                    <a class="btn btn-musgo btn-lg mt-2" href="catalogo.php">Ver catálogo</a>
                 </div>
             </div>
         </section>

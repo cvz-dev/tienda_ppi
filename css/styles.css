@@ -275,28 +275,29 @@ main {
 
 /* Portada: 2. imagen principal */
 .vitrina {
-    padding: 6rem 0;
-    /* Mismo tono que el fondo de la foto, con transición suave hacia el arena de la página */
-    background: linear-gradient(to bottom, var(--arena), #ECE3DA 4rem, #ECE3DA calc(100% - 4rem), var(--arena));
+    padding: 4rem 0;
 }
 
+.vitrina + .vitrina {
+    padding-top: 0;
+}
+
+.vitrina-imagen {
+    margin-bottom: 2.5rem;
+}
+
+/* La foto tiene su propio fondo con luz, así que se muestra como una tarjeta */
 .vitrina-imagen img {
-    width: 100%;
-    max-width: 1000px;
-    height: auto;
-    /* Bordes apenas difuminados para esconder la orilla de la foto */
-    -webkit-mask-image:
-        linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-        linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-        linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-    mask-composite: intersect;
+    /* La foto ocupa la altura de la pantalla menos lo que mide el texto (22rem),
+       para que se vean juntos en cualquier computadora */
+    max-width: 100%;
+    max-height: max(14rem, calc(100vh - 22rem));
+    border-radius: 16px;
+    box-shadow: 0 24px 48px -24px rgba(35, 33, 30, 0.35);
 }
 
 .vitrina-titulo {
-    font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+    font-size: clamp(1.9rem, min(4.5vw, 6vh), 3.2rem);
     font-weight: 700;
     line-height: 1.1;
 }
