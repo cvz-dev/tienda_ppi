@@ -1,7 +1,6 @@
 <?php
     include "includes/sesion.php";
 
-    // Página privada: sin sesión se manda a iniciar sesión
     if (!isset($_SESSION['id_usuario'])) {
         header("Location: login.php");
         exit;
@@ -13,7 +12,6 @@
     $id_usuario = $_SESSION['id_usuario'];
     $errores = array();
 
-    // Datos actuales del usuario y su dirección
     $sql = "SELECT u.nombre, u.correo, u.fecha_nacimiento, u.numero_tarjeta,
                    d.id_direccion, d.calle, d.numero_exterior, d.numero_interior, d.colonia, d.codigo_postal, d.ciudad, d.estado
             FROM usuarios u
@@ -33,7 +31,6 @@
     }
 
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        // Lo que escribió el usuario
         $nombre = trim($_POST['nombre']);
         $correo = trim($_POST['correo']);
         $fecha_nacimiento = $_POST['fecha_nacimiento'];
@@ -67,7 +64,6 @@
             $errores[] = "Selecciona un estado.";
         }
 
-        // El correo no puede ser de otra cuenta (el propio sí se puede dejar igual)
         if (count($errores) == 0) {
             $stmt = mysqli_prepare($con, "SELECT id_usuario FROM usuarios WHERE correo = ? AND id_usuario != ?;");
             mysqli_stmt_bind_param($stmt, "si", $correo, $id_usuario);
@@ -83,8 +79,7 @@
             if ($numero_tarjeta == "") {
                 $numero_tarjeta = $usuario['numero_tarjeta'];
             }
-            // El interior vacío se guarda como NULL; se usa otra variable para que el
-            // formulario no reciba un null si hay que volver a mostrarlo
+            // El interior vacío se guarda como NULL
             $interior_bd = $numero_interior;
             if ($interior_bd == "") {
                 $interior_bd = null;
@@ -112,7 +107,6 @@
                 mysqli_commit($con);
                 mysqli_close($con);
 
-                // El nombre también se muestra desde la sesión
                 $_SESSION['nombre'] = $nombre;
 
                 header("Location: cuenta.php?guardado=1");
@@ -123,10 +117,6 @@
             }
         }
     } else {
-        // Primera vez: el formulario se llena con los datos actuales.
-        // Los campos de dirección pueden venir en NULL (número interior vacío o cuenta
-        // sin dirección); con ?? "" se cambian por texto vacío, porque htmlspecialchars(null)
-        // marca "Deprecated" en PHP 8.1 o más nuevo.
         $nombre = $usuario['nombre'];
         $correo = $usuario['correo'];
         $fecha_nacimiento = $usuario['fecha_nacimiento'];
@@ -182,7 +172,6 @@
                         </div>
                         <div class="col-12">
                             <label class="form-label" for="numero_tarjeta">Número de tarjeta</label>
-                            <!-- No se muestra el número completo; vacío conserva la tarjeta actual -->
                             <input class="form-control" type="text" id="numero_tarjeta" name="numero_tarjeta" inputmode="numeric" pattern="[0-9]{13,19}" maxlength="19" placeholder="Tarjeta actual: •••• <?php echo substr($usuario['numero_tarjeta'], -4); ?>">
                             <div class="form-text">Déjalo vacío para conservar tu tarjeta actual.</div>
                         </div>

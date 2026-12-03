@@ -45,7 +45,6 @@
         }
     }
 
-    // Datos que usa el formulario
     $accion = "agregar_producto.php";
     $boton = "Agregar producto";
     $foto_actual = "";

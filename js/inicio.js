@@ -3,8 +3,7 @@
 // Si el usuario pidió menos movimiento en su sistema, no se anima nada
 const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// La clase "animar" activa en el CSS el estado oculto de .revelar.
-// Así, si este script no corre, el contenido se ve normal.
+// "animar" activa el estado oculto de .revelar; sin este script todo se ve normal
 if (!menosMovimiento) {
     document.documentElement.classList.add("animar");
 }
@@ -25,8 +24,7 @@ revelar.forEach(function (elemento) {
     observador.observe(elemento);
 });
 
-// 2. Parallax: cada elemento con data-parallax se mueve a otra velocidad que la página.
-//    Positivo = se queda atrás (va más lento); negativo = se adelanta.
+// 2. Parallax: positivo se queda atrás, negativo se adelanta
 const capas = document.querySelectorAll("[data-parallax]");
 let pendiente = false;
 

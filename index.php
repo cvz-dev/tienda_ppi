@@ -7,8 +7,7 @@
 ?>
 
     <main>
-        <!-- La animación de entrada solo corre en la primera visita o al recargar.
-             Va antes de la intro para que se decida antes de dibujarla -->
+        <!-- La intro solo se anima en la primera visita o al recargar -->
         <script>
             const tipoCarga = performance.getEntriesByType("navigation")[0].type;
             if (sessionStorage.getItem("introVista") && tipoCarga !== "reload") {
@@ -19,7 +18,6 @@
 
         <!-- 1. Intro: logo, nombre y slogan a pantalla completa -->
         <section class="intro">
-            <!-- Componentes y módulos que flotan alrededor del logo -->
             <?php include "includes/intro_piezas.php"; ?>
 
             <div class="intro-contenido text-center" data-parallax="0.35" data-desvanecer>
@@ -141,7 +139,6 @@
         </section>
     </main>
 
-    <!-- Animaciones del inicio: parallax y aparición al hacer scroll -->
     <script src="js/inicio.js"></script>
 
 <?php include "includes/footer.php"; ?>

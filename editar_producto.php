@@ -46,7 +46,6 @@
                 mysqli_stmt_close($stmt);
                 mysqli_close($con);
 
-                // La foto anterior ya no se usa
                 if ($hay_foto_nueva) {
                     borrar_foto($producto['foto']);
                 }

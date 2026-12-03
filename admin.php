@@ -75,7 +75,6 @@
             </div>
         </div>
 
-        <!-- table-responsive permite desplazar la tabla de lado en pantallas chicas -->
         <div class="tarjeta p-3 table-responsive">
             <table class="table align-middle tabla-inventario mb-0">
                 <thead>

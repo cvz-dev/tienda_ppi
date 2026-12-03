@@ -23,7 +23,6 @@
                     echo "<img src='" . htmlspecialchars($row['foto']) . "' class='producto-foto' alt='" . htmlspecialchars($row['nombre']) . "'>";
                     echo "<div class='p-3'>";
                     echo "<p class='producto-fabricante mb-1'>" . htmlspecialchars($row['fabricante']) . "</p>";
-                    // stretched-link hace que toda la tarjeta sea clic hacia el detalle
                     echo "<h2 class='producto-nombre'><a class='stretched-link' href='producto.php?id=" . $row['id_producto'] . "'>" . htmlspecialchars($row['nombre']) . "</a></h2>";
                     echo "<p class='producto-precio mb-2'>$" . number_format($row['precio'], 2) . " MXN</p>";
 

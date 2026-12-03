@@ -1,7 +1,6 @@
 <?php
     include "includes/sesion.php";
 
-    // Página privada: sin sesión se manda a iniciar sesión
     if (!isset($_SESSION['id_usuario'])) {
         header("Location: login.php");
         exit;
@@ -24,7 +23,6 @@
         if (count($errores) == 0) {
             include "includes/conexion.php";
 
-            // Se pide la contraseña actual para confirmar que es el dueño de la cuenta
             $stmt = mysqli_prepare($con, "SELECT contrasena FROM usuarios WHERE id_usuario = ?;");
             mysqli_stmt_bind_param($stmt, "i", $_SESSION['id_usuario']);
             mysqli_stmt_execute($stmt);
@@ -76,7 +74,6 @@
                     </div>
                 <?php } ?>
 
-                <!-- Las contraseñas nunca se vuelven a llenar en el formulario -->
                 <form class="tarjeta p-4" action="cambiar_contrasena.php" method="post">
                     <div class="mb-3">
                         <label class="form-label" for="actual">Contraseña actual</label>

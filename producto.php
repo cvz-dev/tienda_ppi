@@ -10,8 +10,7 @@
 
         $id_usuario = $_SESSION['id_usuario'] ?? 0;
 
-        $sql = "SELECT p.nombre, p.descripcion, p.foto, p.precio, p.cantidad_almacen, p.fabricante, p.origen,
-                       COALESCE(c.cantidad, 0) AS en_carrito
+        $sql = "SELECT p.nombre, p.descripcion, p.foto, p.precio, p.cantidad_almacen, p.fabricante, p.origen, COALESCE(c.cantidad, 0) AS en_carrito
                 FROM productos p
                 LEFT JOIN carrito c ON c.id_producto = p.id_producto AND c.id_usuario = ?
                 WHERE p.id_producto = ?;";

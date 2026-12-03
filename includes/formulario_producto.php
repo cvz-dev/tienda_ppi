@@ -10,7 +10,6 @@
                     </div>
                 <?php } ?>
 
-                <!-- enctype es necesario para enviar el archivo de la foto -->
                 <form class="tarjeta p-4" action="<?php echo $accion; ?>" method="post" enctype="multipart/form-data">
                     <div class="row g-3">
                         <div class="col-12">

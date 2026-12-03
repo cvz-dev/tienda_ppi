@@ -1,7 +1,6 @@
 <?php
     include "includes/sesion.php";
 
-    // Página privada: sin sesión se manda a iniciar sesión
     if (!isset($_SESSION['id_usuario'])) {
         header("Location: login.php");
         exit;
@@ -9,7 +8,6 @@
 
     include "includes/conexion.php";
 
-    // Datos del usuario junto con su dirección
     $sql = "SELECT u.nombre, u.correo, u.fecha_nacimiento, u.numero_tarjeta,
                    d.calle, d.numero_exterior, d.numero_interior, d.colonia, d.codigo_postal, d.ciudad, d.estado
             FROM usuarios u
@@ -51,7 +49,6 @@
         exit;
     }
 
-    // De la tarjeta solo se muestran los últimos 4 dígitos
     $tarjeta = "•••• " . substr($usuario['numero_tarjeta'], -4);
     $fecha = date("d/m/Y", strtotime($usuario['fecha_nacimiento']));
 

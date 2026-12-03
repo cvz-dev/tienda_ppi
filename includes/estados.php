@@ -1,5 +1,4 @@
 <?php
-    // Estados de México: se usan en la lista desplegable y para validar lo que llega
     $estados = array(
         "Aguascalientes", "Baja California", "Baja California Sur", "Campeche", "Chiapas",
         "Chihuahua", "Ciudad de México", "Coahuila", "Colima", "Durango", "Estado de México",

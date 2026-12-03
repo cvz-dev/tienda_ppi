@@ -1,7 +1,3 @@
-<!-- Logo de Rebuild. dibujado en SVG. La "R" está armada con piezas atornilladas;
-     los tornillos son huecos (fill-rule evenodd), así se ve el fondo a través de ellos.
-     Las letras oscuras usan currentColor para tomar el color del texto donde se ponga.
-     Las clases las usa la animación de la portada (css/styles.css). -->
 <svg class="logo" viewBox="280 191 1480 296" role="img" aria-label="Rebuild.">
     <g class="logo-completo">
     <!-- R: tronco verde musgo -->
