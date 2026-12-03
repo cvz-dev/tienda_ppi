@@ -77,7 +77,7 @@
             <div class="row g-4">
                 <div class="col-md-4 revelar">
                     <div class="tarjeta producto categoria h-100 position-relative">
-                        <img src="img/categorias/laptops.webp" class="categoria-foto" alt="Laptop modular con su batería y un módulo de puertos separados">
+                        <img src="img/categorias/laptops.webp" class="categoria-foto" alt="Tres laptops modulares de distintos tamaños, incluida la educativa">
                         <div class="p-4">
                             <h3><a class="stretched-link" href="catalogo.php">Laptops</a></h3>
                             <p class="mb-0">Pantalla, puertos, teclado y batería intercambiables.</p>
@@ -86,7 +86,7 @@
                 </div>
                 <div class="col-md-4 revelar retraso-1">
                     <div class="tarjeta producto categoria h-100 position-relative">
-                        <img src="img/categorias/pcs.webp" class="categoria-foto" alt="PC modular abierta con la tarjeta de video y la memoria fuera de su lugar">
+                        <img src="img/categorias/pcs.webp" class="categoria-foto" alt="Tres computadoras modulares: la Mini, la Torre y la Creator">
                         <div class="p-4">
                             <h3><a class="stretched-link" href="catalogo.php">PCs</a></h3>
                             <p class="mb-0">Gabinetes y componentes para armar desde cero.</p>
@@ -95,7 +95,7 @@
                 </div>
                 <div class="col-md-4 revelar retraso-2">
                     <div class="tarjeta producto categoria h-100 position-relative">
-                        <img src="img/categorias/telefonos.webp" class="categoria-foto" alt="Teléfono modular visto por detrás con la cámara y la batería separadas">
+                        <img src="img/categorias/telefonos.webp" class="categoria-foto" alt="Tres teléfonos modulares: el 6, el 6 Pro y el Lite">
                         <div class="p-4">
                             <h3><a class="stretched-link" href="catalogo.php">Teléfonos</a></h3>
                             <p class="mb-0">Pantalla, cámara y batería que puedes reemplazar.</p>
